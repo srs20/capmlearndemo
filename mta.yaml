@@ -25,6 +25,7 @@ modules:
           srv-url: ${default-url}
     requires:
       - name: CAPDemo-db
+      - name: CAPDemo-auth
 
   - name: CAPDemo-db-deployer
     type: hdb
@@ -43,3 +44,16 @@ resources:
       service-name: CAPDemo-hdi
       config:
         schema: CAPDemo
+  - name: CAPDemo-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: CAPDemo-${org}-${space}
+        tenant-mode: dedicated
+        oauth2-configuration:
+          credential-types:
+            - "binding-secret"
+            - "x509"

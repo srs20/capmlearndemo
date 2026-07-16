@@ -5,7 +5,7 @@
     "@cap-js/hana": "^2",
     "@sap/cds": "^9",
     "@sap/hana-client": "^2.29.23",
-    "@sap/xssec": "^4.13.0",
+    "@sap/xssec": "^4",
     "hdb": "^2.29.4",
     "passport": "^0.7.0"
   },
@@ -20,7 +20,10 @@
   "cds": {
     "requires": {
       "db": "hana",
-      "auth": "dummy"
+      "auth": "xsuaa",
+      "[production]": {
+        "auth": "xsuaa"
+      }
     },
     "hana": {
       "deploy-format": "hdbtable"
